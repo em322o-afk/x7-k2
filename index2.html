@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что лучше?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Что лучше?">
+<meta name="theme-color" content="#2349e6">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#12161c;--mute:#667085;--line:#dde2ea;--acc:#2349e6;--accink:#fff;--warn:#a15c00;--warnbg:#fff2d9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1319;--card:#181e27;--ink:#eef1f6;--mute:#98a2b3;--line:#2a323f;--acc:#6c8cff;--accink:#0b1020;--warn:#ffc662;--warnbg:#3a2c10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1319;--card:#181e27;--ink:#eef1f6;--mute:#98a2b3;--line:#2a323f;--acc:#6c8cff;--accink:#0b1020;--warn:#ffc662;--warnbg:#3a2c10;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:34px;line-height:1.1;margin:18px 0 4px;letter-spacing:-.02em}
+h2{font-size:15px;margin:28px 0 10px;color:var(--mute);font-weight:600}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.big{width:100%;padding:22px;border-radius:20px;background:var(--acc);color:var(--accink);font-size:21px;font-weight:700;margin-top:22px}
+.big:active{transform:scale(.98)}.big[disabled]{opacity:.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.name{font-weight:600;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mute);margin-top:4px}
+.x{font-size:22px;color:var(--mute);padding:4px 8px}
+input{width:100%;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn2{padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.btn2[disabled]{opacity:.45}
+.note{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0}
+.back{color:var(--acc);font-weight:600;padding:8px 0}
+.star{font-size:20px;padding:4px 8px;color:var(--mute)}.star.on{color:var(--warn)}
+.slot{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;color:var(--mute)}
+.hide{display:none}
+.tw{overflow-x:auto;margin-bottom:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}td:first-child{color:var(--mute)}.nf{color:var(--warn)}.src{font-size:11px;color:var(--acc);display:block}.chip{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;margin:0 6px 6px 0}.chip.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}.bad{color:var(--warn)}.msg{margin:8px 0;white-space:pre-wrap}.ai{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}h3{font-size:16px;margin:18px 0 6px}ul{margin:0;padding-left:20px}
+.sp{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sp{animation-duration:2.4s}}.win{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:10px}.ai ul{margin-top:4px}.ai li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="row"><h1 class="grow">Что лучше?</h1><button class="star" id="gear" aria-label="Настройки">⚙</button></div>
+  <p class="mute">Сравнение двух-трёх товаров за несколько секунд</p>
+  <p class="note hide" id="nokey">Сначала добавьте ключ Gemini в настройках (значок ⚙).</p>
+  <button class="big" id="start">Сравнить товары</button>
+  <h2>Последние сравнения</h2><div id="hist"></div>
+  <h2>Избранное</h2><div id="favs"></div>
+</section>
+
+<section id="cfg" class="hide">
+  <button class="back" id="back0">‹ Назад</button>
+  <h1 style="font-size:26px">Настройки</h1>
+  <h2>Ключ Gemini</h2>
+  <input id="key" type="password" placeholder="Вставьте ключ" autocomplete="off">
+  <p class="mute" style="margin-top:6px">Ключ хранится только в браузере этого телефона.</p>
+  <h2>Модель (необязательно)</h2>
+  <input id="mdl" placeholder="Оставьте пустым — выберется сама" autocomplete="off">
+  <div class="row" style="margin-top:14px"><button class="btn2 grow" id="save">Сохранить</button><button class="btn2 grow" id="test">Проверить</button></div>
+  <p class="mute" id="cmsg" style="margin-top:10px"></p>
+</section>
+
+<section id="build" class="hide">
+  <button class="back" id="back1">‹ Назад</button>
+  <h1 style="font-size:26px">Что сравниваем?</h1>
+  <p class="mute">Добавьте от двух до трёх товаров</p>
+  <div id="slots" style="margin-top:16px"></div>
+  <div class="row" style="margin-top:6px">
+    <input id="inp" placeholder="Название модели или ссылка" autocomplete="off" enterkeyhint="done">
+    <button class="btn2" id="add">Добавить</button>
+  </div>
+  <p class="mute" id="err" style="color:var(--warn);margin-top:8px"></p>
+  <button class="big" id="go" disabled>Начать сравнение</button>
+</section>
+
+<section id="res" class="hide">
+  <button class="back" id="back2">‹ Назад</button>
+  <h1 style="font-size:26px">Сравнение</h1>
+  <div id="resitems" style="margin-top:14px"></div>
+  <h2>Для чего выбираете</h2><div id="chips"></div>
+  <button class="big" id="rgo" style="margin-top:10px">Выдать результат</button>
+  <div id="spin" class="row hide" style="justify-content:center;margin-top:18px"><span class="sp"></span><span class="mute">Ищу и сравниваю…</span></div>
+  <p class="mute bad" id="state" style="margin:10px 0"></p>
+  <div id="short" style="margin-top:14px"></div>
+  <button class="btn2 hide" id="more" style="margin-top:14px;width:100%">Подробнее</button>
+  <div id="det" class="hide"><div id="tbl" style="margin-top:14px"></div></div>
+</section>
+</main>
+<script>
+(function(){
+var MAX=3,S={items:[],hist:[],favs:[]},TV=['Универсально','Фильмы и сериалы','Игры на PS5 и Xbox','Спорт и динамика','Светлая комната','Тёмная комната'],GEN=['Универсально','Игры','Фото и видео','Работа и учёба','Автономность','Лучшая цена за качество'],SC=TV,scen='Универсально',cards=null,chat=[],pre=null,loadErr='',rb=false,noWeb=false;
+var $=function(i){return document.getElementById(i)};
+function ld(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):[]}catch(e){return[]}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function gs(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+S.hist=ld('hist');S.favs=ld('favs');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(id){['home','cfg','build','res'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+function kind(t){return /^https?:\/\//i.test(t)?'ссылка':'название модели'}
+function isFav(t){return S.favs.indexOf(t)>-1}
+function nm(i){var c=cards&&cards[i];return c&&c.found&&c.title?c.title:S.items[i]}
+function st(t,bad){$('state').textContent=t;$('state').className='mute'+(bad?' bad':'')}
+/* ---- Gemini ---- */
+var API='https://generativelanguage.googleapis.com/v1beta/';
+async function pickModel(key){
+  var u=gs('mdl');if(u)return u.indexOf('models/')===0?u:'models/'+u;
+  var c=gs('mdlauto');if(c)return c;
+  var r=await fetch(API+'models?pageSize=200',{headers:{'x-goog-api-key':key}}),j=await r.json();
+  if(!r.ok)throw new Error((j.error&&j.error.message)||('Ошибка '+r.status));
+  var ok=(j.models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf('generateContent')>-1&&/flash/.test(m.name)&&!/lite|image|tts|live|audio|embed|exp|thinking|robot|computer/.test(m.name)});
+  function ver(n){var m=n.match(/(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0}
+  ok.sort(function(a,b){var d=ver(b.name)-ver(a.name);return d||(/preview/.test(a.name)?1:0)-(/preview/.test(b.name)?1:0)});
+  if(!ok.length)throw new Error('Не нашлась подходящая модель Gemini. Впишите её название в настройках.');
+  ss('mdlauto',ok[0].name);return ok[0].name;
+}
+async function gem(prompt,o){
+  var key=gs('gkey');if(!key)throw new Error('Нет ключа Gemini. Добавьте его в настройках (⚙).');
+  var model=await pickModel(key),body={contents:[{role:'user',parts:[{text:prompt}]}]};
+  if(o.search)body.tools=[{google_search:{}}];
+  if(o.json)body.generationConfig={responseMimeType:'application/json'};
+  var r,j;for(var n=0;n<2;n++){r=await fetch(API+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});j=await r.json();if(r.status!==429||n)break;st('Лимит Gemini, жду 20 секунд…',1);await new Promise(function(z){setTimeout(z,20000)})}
+  if(!r.ok){if(r.status===429)throw new Error('Лимит Gemini: '+((j.error&&j.error.message)||'').slice(0,220));if(r.status===404)ss('mdlauto','');throw new Error((j.error&&j.error.message)||('Ошибка '+r.status))}
+  var c=j.candidates&&j.candidates[0],t=((c&&c.content&&c.content.parts)||[]).map(function(p){return p.text||''}).join(''),src=[];
+  ((c&&c.groundingMetadata&&c.groundingMetadata.groundingChunks)||[]).forEach(function(h){if(h.web&&/^https:\/\//.test(h.web.uri||''))src.push({u:h.web.uri,t:h.web.title||'источник'})});
+  return {text:t,src:src};
+}
+function jp(t){var m=String(t).match(/\{[\s\S]*\}/);if(!m)throw new Error('Ответ не распознан. Нажмите ещё раз.');return JSON.parse(m[0])}
+function P1(t){return 'Ты помощник консультанта магазина электроники в Беларуси. Найди с помощью поиска технические характеристики товара по запросу: «'+t+'». Запрос может быть названием модели или ссылкой на страницу магазина 5element.by. Сначала официальный сайт производителя, затем надёжные базы и обзоры. Правила: не придумывай значения; неизвестный параметр — value: null; не путай похожие модели, региональные версии и диагонали; если точную модель определить нельзя — found:false и объясни в note. Верни ТОЛЬКО JSON без пояснений: {"found":true,"title":"производитель и точная модель","category":"телевизор или смартфон или другое","note":"","specs":[{"name":"","value":""}]}. Для телевизора: диагональ, разрешение, тип матрицы, подсветка, локальное затемнение, частота обновления, яркость, HDR, Dolby Vision, HDMI, VRR, ОС, процессор, звук. Для телефона: экран, процессор, оперативная память, накопитель, батарея, зарядка, камеры, защита от воды, ОС. Для другой техники — 8–12 главных параметров. Весь текст по-русски.'}
+function P3(){return 'Ты опытный продавец-консультант магазина электроники. Покупатель выбирает для: «'+scen+'». Ниже данные о товарах (JSON). Реши, какой товар лучше подходит именно для этой цели. Правила: используй только эти данные, ничего не придумывай; говори простыми словами, как продавец объясняет покупателю в зале: без сложных терминов (если термин нужен — объясни в двух словах). Нужна конкретика: называй, ЧТО именно лучше (экран, процессор, память, батарея, камера, звук и т.д.) и почему это заметно в жизни; одно-два простых числа допустимы, если они понятны (например «в 2 раза больше памяти»), но без списков характеристик. Дай 4–5 причин в пользу победителя, каждая — одна фраза «у X лучше …, потому что …», самая важная для цели первой. Затем 1–2 пункта в поле minus: в чём победитель проигрывает. Если данных не хватает, чтобы выбрать, поставь winner -1 и в reasons коротко скажи, чего не хватает. Верни ТОЛЬКО JSON: {"winner":0,"reasons":["..."],"minus":["..."]}. winner — номер товара с нуля. Данные: '+JSON.stringify(cards.map(function(c){return {found:c.found,title:c.title,category:c.category,note:c.note,specs:c.specs}}))}
+/* ---- screens ---- */
+function renderSlots(){
+  var h=$('slots');h.textContent='';
+  S.items.forEach(function(it,i){var c=el('div','card row'),g=el('div','grow');g.appendChild(el('div','name',it));g.appendChild(el('span','tag',kind(it)));c.appendChild(g);var x=el('button','x','×');x.dataset.rm=i;x.setAttribute('aria-label','Убрать');c.appendChild(x);h.appendChild(c)});
+  for(var i=S.items.length;i<MAX;i++)h.appendChild(el('div','slot',i<2?'Товар '+(i+1):'Третий товар (по желанию)'));
+  $('go').disabled=S.items.length<2;$('add').disabled=S.items.length>=MAX;
+}
+function renderHome(){
+  $('nokey').classList.toggle('hide',!!gs('gkey'));
+  var h=$('hist');h.textContent='';
+  if(!S.hist.length)h.appendChild(el('p','mute','Пока пусто. Начните первое сравнение.'));
+  S.hist.forEach(function(g,i){var b=el('button','card',null);b.style.cssText='width:100%;text-align:left';b.dataset.h=i;b.appendChild(el('div','name',g.join(' · ')));h.appendChild(b)});
+  var f=$('favs');f.textContent='';
+  if(!S.favs.length)f.appendChild(el('p','mute','Отмечайте звёздочкой товары на экране сравнения.'));
+  S.favs.forEach(function(t,i){var c=el('div','card row');c.appendChild(el('div','grow name',t));var b=el('button','star on','★');b.dataset.f=i;c.appendChild(b);f.appendChild(c)});
+}
+function renderRes(){
+  var r=$('resitems');r.textContent='';
+  S.items.forEach(function(t,i){var c=el('div','card row'),g=el('div','grow');g.appendChild(el('div','name',t));g.appendChild(el('span','tag',kind(t)));c.appendChild(g);var b=el('button','star'+(isFav(t)?' on':''),isFav(t)?'★':'☆');b.dataset.s=i;c.appendChild(b);r.appendChild(c)});
+}
+function chips(){var c=$('chips');c.textContent='';SC.forEach(function(n){var b=el('button','chip'+(n===scen?' on':''),n);b.onclick=function(){scen=n;chips();clearRes()};c.appendChild(b)})}
+function clearRes(){$('short').textContent='';$('more').classList.add('hide');$('det').classList.add('hide');st('')}
+function setSC(isTV){var n=isTV?TV:GEN;if(n!==SC){SC=n;scen='Универсально';chips()}}
+function drawTable(){
+  var T=$('tbl');T.textContent='';var names=[],disp={};
+  cards.forEach(function(c){(c.specs||[]).forEach(function(s){var k=String(s.name).toLowerCase();if(!disp[k]){disp[k]=s.name;names.push(k)}})});
+  cards.forEach(function(c,i){if(!c.found||c.note)T.appendChild(el('div','note',nm(i)+': '+(c.note||'модель не определена')))});
+  var w=el('div','tw'),tb=el('table'),hr=el('tr');hr.appendChild(el('th',null,''));cards.forEach(function(c,i){hr.appendChild(el('th',null,nm(i)))});tb.appendChild(hr);
+  names.forEach(function(k){var tr=el('tr');tr.appendChild(el('td',null,disp[k]));cards.forEach(function(c){var s=(c.specs||[]).filter(function(x){return String(x.name).toLowerCase()===k})[0],td=el('td');if(s&&s.value!=null&&s.value!==''){td.textContent=s.value}else{td.textContent='не найдено';td.className='nf'}tr.appendChild(td)});tb.appendChild(tr)});
+  w.appendChild(tb);T.appendChild(w);
+  cards.forEach(function(c,i){if(c.src&&c.src.length){T.appendChild(el('h3',null,'Источники поиска: '+nm(i)));var u=el('ul');c.src.slice(0,5).forEach(function(x){var li=el('li'),a=el('a',null,x.t);a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);u.appendChild(li)});T.appendChild(u)}});
+}
+function drawShort(v){
+  var s=$('short');s.textContent='';var ok=typeof v.winner==='number'&&v.winner>=0&&v.winner<cards.length,b=el('div','ai');
+  b.appendChild(el('div','win',ok?'Лучше: '+nm(v.winner):'Не получается выбрать'));
+  var u=el('ul');(v.reasons||[]).slice(0,5).forEach(function(x){u.appendChild(el('li',null,x))});b.appendChild(u);
+  if(v.minus&&v.minus.length){b.appendChild(el('p','mute','Но уступает:'));var m=el('ul');v.minus.slice(0,2).forEach(function(x){m.appendChild(el('li',null,x))});b.appendChild(m)}
+  s.appendChild(b);$('more').classList.remove('hide');
+}
+async function load(){
+  loadErr='';cards=null;
+  try{var r=[];for(var i=0;i<S.items.length;i++){var a=await gem(P1(S.items[i]),{search:true}),c=jp(a.text);c.src=a.src;r.push(c)}
+    cards=r.map(function(c){return (c&&typeof c==='object')?c:{found:false,note:'ответ не распознан'}});
+    setSC(cards.some(function(c){return /телевиз/i.test(c.category||'')}));
+  }catch(e){loadErr=(e&&e.message)||'ошибка поиска'}
+}
+function run(){cards=null;$('tbl').textContent='';clearRes();chips();$('rgo').disabled=false;$('spin').classList.add('hide');pre=load()}
+/* ---- events ---- */
+function add(){var v=$('inp').value.trim();$('err').textContent='';if(!v)return;if(S.items.indexOf(v)>-1){$('err').textContent='Этот товар уже добавлен.';return}if(S.items.length>=MAX){$('err').textContent='Можно сравнить не больше трёх товаров.';return}S.items.push(v);$('inp').value='';renderSlots()}
+$('add').onclick=add;$('inp').onkeydown=function(e){if(e.key==='Enter')add()};
+$('start').onclick=function(){S.items=[];renderSlots();show('build')};
+$('back0').onclick=function(){renderHome();show('home')};
+$('back1').onclick=function(){renderHome();show('home')};
+$('back2').onclick=function(){show('build')};
+$('gear').onclick=function(){$('key').value=gs('gkey');$('mdl').value=gs('mdl');$('cmsg').textContent='';show('cfg')};
+$('save').onclick=function(){ss('gkey',$('key').value.trim());ss('mdl',$('mdl').value.trim());ss('mdlauto','');$('cmsg').textContent='Сохранено.'};
+$('test').onclick=async function(){ss('gkey',$('key').value.trim());ss('mdl',$('mdl').value.trim());ss('mdlauto','');$('cmsg').textContent='Проверяю…';try{var a=await gem('Ответь одним словом: готово',{});$('cmsg').textContent='Работает. Ответ: '+a.text.trim().slice(0,40)}catch(e){$('cmsg').textContent='Ошибка: '+e.message}};
+$('go').onclick=function(){var key=S.items.join('|');S.hist=S.hist.filter(function(g){return g.join('|')!==key});S.hist.unshift(S.items.slice());S.hist=S.hist.slice(0,10);sv('hist',S.hist);var tv=S.items.some(function(t){return /телев|\btv\b|oled|qled|(?:^|\D)(?:32|43|50|55|65|75|85)(?!\d)/i.test(t)});SC=tv?GEN:TV;setSC(tv);renderRes();show('res');run()};
+$('rgo').onclick=async function(){
+  if(rb)return;rb=true;$('rgo').disabled=true;$('spin').classList.remove('hide');clearRes();
+  try{await pre;if(!cards)throw new Error(loadErr||'нет данных');var a=await gem(P3(),{json:true});drawShort(jp(a.text))}
+  catch(e){st('Не получилось: '+((e&&e.message)||'ошибка')+' Нажмите ещё раз.',1);if(!cards)pre=load()}
+  $('spin').classList.add('hide');$('rgo').disabled=false;rb=false;
+};
+$('more').onclick=function(){var d=$('det');if(!d.classList.contains('hide')){d.classList.add('hide');return}d.classList.remove('hide');drawTable()};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(d.rm!==undefined){S.items.splice(+d.rm,1);renderSlots()}
+  else if(d.h!==undefined){S.items=S.hist[+d.h].slice();renderSlots();show('build')}
+  else if(d.f!==undefined){S.favs.splice(+d.f,1);sv('favs',S.favs);renderHome()}
+  else if(d.s!==undefined){var t=S.items[+d.s],k=S.favs.indexOf(t);if(k>-1)S.favs.splice(k,1);else S.favs.unshift(t);sv('favs',S.favs);renderRes()}
+});
+renderHome();renderSlots();
+})();
+</script>
+</body>
+</html>
